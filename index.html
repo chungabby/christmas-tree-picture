@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ---------- the two sets: story-style cards (photo, names on hand-drawn lines, price) ---------- */
+.lx-sets{background:#1b0b0c;padding:calc(90*var(--k)) 0 calc(110*var(--k))}
+#landing .lx-sets{width:100%}
+.st-row{display:flex;flex-direction:column;gap:calc(70*var(--k))}
+.st-card{position:relative;margin:0;width:100%;aspect-ratio:1080/1650;overflow:hidden;container-type:inline-size;background:#2a1213}
+.st-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.st-lines path{fill:none;stroke:#fff;stroke-width:1.2;stroke-linecap:round;opacity:.9;vector-effect:non-scaling-stroke}
+.st-lab{position:absolute;color:#fff;line-height:1.15;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.st-lab b{display:block;font-weight:600;font-size:2.4cqw;letter-spacing:.12em}
+.st-lab span{display:block;margin-top:.4em;font-weight:400;font-size:2.05cqw;letter-spacing:.12em;opacity:.95}
+.st-head{position:absolute;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.3)}
+.st-card.bottom .st-head{bottom:8%}
+.st-card.top .st-head{top:9.5%}
+.st-head p{margin:0}
+.st-tag{font-size:2.8cqw;letter-spacing:.16em}
+.st-name{margin-top:.25em!important;font:300 6.4cqw/1.25 "Noto Serif TC","Songti TC",serif;letter-spacing:.12em}
+.st-price{margin-top:.4em!important;font-size:4.6cqw;letter-spacing:.1em}
+.st-price em{font-style:normal;font-size:1.05em}
+.st-price em b{font:400 2.1em/1 "Faculty Glyphic",var(--optima),serif;letter-spacing:.04em;vertical-align:-.12em}
+.st-price s{text-decoration:none;opacity:.6;font-size:.9em;margin-left:.3em}
+/* ---------- product photos: one under another on phones, three a row on wide screens ---------- */
+.gl{display:flex;flex-direction:column;gap:calc(22*var(--k));padding:calc(90*var(--k)) 0 0}
+.gl-item{width:100%;aspect-ratio:4/5;background:#2a1213;overflow:hidden}
+.gl-item img{width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.16,.84,.3,1)}
+.gl-item:hover img{scale:1.03}
+@media (min-width:1280px){
+  .lx-sets{padding:calc(130*var(--u)) 0 calc(150*var(--u))}
+  .st-row{flex-direction:row;justify-content:center;gap:calc(60*var(--u))}
+  .st-card{width:calc(600*var(--u))}
+  .gl{width:calc(1240*var(--u));margin:0 auto;padding:calc(110*var(--u)) 0 0;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:calc(24*var(--u))}
+  .gl-item{width:auto;flex:0 0 calc((100% - 48*var(--u)) / 3)}   /* 3 + 3 + 1, bigger */
+}
+
+/* ---------- curated page: NOTICE opens the page ---------- */
+#landing .lx-notice{padding-top:calc(80*var(--k))!important;padding-bottom:calc(40*var(--k))!important}
+@media (min-width:1280px){#landing .lx-notice{padding-top:calc(100*var(--u))!important;padding-bottom:calc(40*var(--u))!important}}
+
+/* ---------- sets-only page ---------- */
+html,body{background:#1b0b0c}
+</style>
+<title>Make Your Own Christmas Candle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Noto+Serif+TC:wght@400&family=Faculty+Glyphic&family=Nunito+Sans:wght@400&family=Lato:wght@700&family=Noto+Sans+TC:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&text=9&display=swap">
+<style>
+/* Layout: 1920×1080 desktop frame from the PDF, every size written in design px × --u so the whole
+   composition keeps its proportions; below 1000px wide (or on portrait screens) it becomes one column. */
+:root{
+  /* colours taken directly from the PDF */
+  --bg:#efe9df;          /* page */
+  --card:#f7f6f5;        /* scalloped card, random-colour button */
+  --ink:#4d1f21;         /* text, primary buttons, selected states */
+  --ink-hover:#66292c;   /* hover of primary buttons (derived) */
+  --title:#412903;       /* "Make Your Own Christmas Candle!" */
+  --soft:#87655f;        /* arrows, 3D disclaimer */
+  --mute:#a48a8a;        /* small "page does not save" note */
+  --hint:#333333;        /* "點選任一層做編輯" */
+  --line:#93755f;        /* illustration outline, It's Saturday! */
+  --script:#924f50;      /* curved greeting on the card */
+  --rule:#e4dbd1;
+  --alert:#ef4a51;        /* highlighted words in the final message (PDF) */        /* dividers, light outlines (derived) */
+  --optima:Optima,"Optima nova",Belleza,"Noto Sans TC",sans-serif;
+  --tc:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --u:min(calc(100vw / 1920),max(.6px,calc(100vh / 1300)),1.4px);
+  --track:.1em;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+html.embedded,html.embedded body{min-height:0}
+/* in the shop's iframe 100vh is the iframe's own height, which follows the content: size from the width only,
+   otherwise the page grows and shrinks in a loop */
+@media (min-width:1280px){html.embedded{--u:min(calc(100vw / 1920),1.4px)}} /* inside the shop's iframe the page reports its own height */
+body{background:var(--bg);color:var(--ink);font-family:var(--tc);font-weight:500;-webkit-font-smoothing:antialiased;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+p,h1,h2,h3,ul{margin:0}
+
+/* ---------- desktop frame ---------- */
+.frame{position:relative;width:calc(1920*var(--u));min-height:calc(1080*var(--u));margin:0 auto;display:grid;
+  grid-template-columns:calc(225.5*var(--u)) calc(641.5*var(--u)) calc(91*var(--u)) calc(727*var(--u)) calc(53.5*var(--u)) calc(56.5*var(--u)) 1fr}
+.mb{display:none}
+.sub{margin-top:calc(16*var(--u));color:var(--ink);font-size:max(13px,calc(21*var(--u)));letter-spacing:.14em;line-height:1.5}
+/* editor (PDF): title + lead centred, progress centred, then card left / tree right */
+.ed{grid-template-rows:auto auto auto auto;align-items:start}
+.ed-head{grid-column:2 / 5;grid-row:1;padding-top:calc(70*var(--u));text-align:center}
+.lead{margin-top:calc(20*var(--u));color:var(--soft);font-size:max(12px,calc(18.5*var(--u)));line-height:1.76;letter-spacing:.1em}
+.ed #editCard{grid-column:2;grid-row:2;align-self:stretch;margin-top:calc(70*var(--u));min-height:calc(879*var(--u));display:flex;flex-direction:column}
+.ed #editCard .card-in{flex:1;justify-content:center}
+.ed .stage-col{grid-row:2;align-self:start;margin-top:calc(70*var(--u));display:flex;flex-direction:column}
+.ed{padding-bottom:calc(90*var(--u))}
+
+#editorPage{position:relative}
+#edFrame{z-index:1}
+.card-in{position:relative;display:flex;flex-direction:column;
+  padding:calc(40*var(--u)) calc(60*var(--u)) calc(40*var(--u))}
+/* progress (PDF): a column of circles left of the tree, 6 on top … 1 at the bottom; the current one filled */
+.progress{--pi:calc(57*var(--u));--sg:calc(17*var(--u));position:absolute;left:0;top:calc(240*var(--u));z-index:2;margin:0;padding:0;list-style:none;
+  display:flex;flex-direction:column-reverse;gap:var(--sg)}
+.progress li{display:block;line-height:0}
+.progress button{display:grid;place-items:center;width:var(--pi);height:var(--pi);padding:0;border-radius:50%;border:1px solid rgba(77,31,33,.42);
+  background:transparent;color:var(--ink);font:400 calc(var(--pi) * .5)/1 var(--optima);padding-top:.06em;
+  transition:background .35s,color .35s,border-color .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.progress button:hover{transform:scale(1.08);border-color:var(--ink)}
+.progress button{background:rgba(255,255,255,.55)}
+.progress .done{border-color:rgba(77,31,33,.75)}
+.progress .cur{background:var(--ink);border-color:var(--ink);color:#f8f4ef}
+/* top of the option card: which layer you are on, plus a short hint after 隨機配色 / when all six are chosen */
+.lhead{margin-bottom:calc(22*var(--u))}
+.lnum{font-size:max(17px,calc(26.5*var(--u)));font-weight:500;letter-spacing:.12em;line-height:1.2}
+
+.swap{position:relative;margin-bottom:calc(31*var(--u))}
+.label{font-size:max(12px,calc(16.45*var(--u)));letter-spacing:var(--track);line-height:1.2;display:flex;align-items:baseline;gap:calc(14*var(--u));flex-wrap:wrap}
+.label .ico{letter-spacing:0;font-size:.95em;margin-right:calc(-8*var(--u))}
+.label .desc .cs::before{content:"（"}.label .desc .cs::after{content:"）"}
+/* colour + scent always stays on the label's line; fitDesc() shrinks it a little when a long scent name would wrap */
+#colorLabel,#layerView #colorLabel{flex-wrap:nowrap;white-space:nowrap}#colorLabel .desc{white-space:nowrap}
+.label .desc{font-weight:400;font-size:max(11px,calc(13.5*var(--u)));letter-spacing:.03em;white-space:nowrap;transition:color .3s}
+.sec{margin-top:calc(20*var(--u))}
+#layerView .sec:first-of-type{margin-top:0}
+.indent{padding-left:calc(37*var(--u));margin-top:calc(20*var(--u))}
+.swatches{display:grid;grid-template-columns:repeat(5,calc(58.5*var(--u)));gap:calc(14*var(--u))}
+.sw{position:relative;width:calc(58.5*var(--u));height:calc(58.5*var(--u));border-radius:50%;border:0;padding:0;
+  box-shadow:inset 0 0 0 1px rgba(77,31,33,.12);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.sw:hover{transform:scale(1.08)}
+.sw::after{content:"";position:absolute;inset:calc(-6*var(--u));border-radius:50%;border:1.5px solid var(--ink);opacity:0;transform:scale(.8);
+  transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.sw[aria-pressed="true"]::after{opacity:1;transform:scale(1)}
+.sw .tick{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .25s}
+.sw .tick svg{width:40%;height:40%}
+.sw[aria-pressed="true"] .tick{opacity:1}
+.seg{position:relative;display:inline-flex;border:1px solid var(--ink);isolation:isolate}
+/* the dark block slides between 無 and 有 */
+.seg::before{content:"";position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--ink);z-index:-1;transition:transform .42s cubic-bezier(.65,0,.25,1)}
+.seg.on::before{transform:translateX(100%)}
+.seg button{width:calc(95*var(--u));height:calc(50*var(--u));border:0;background:transparent;font-size:max(12px,calc(16.45*var(--u)));
+  letter-spacing:var(--track);transition:background .3s,color .3s .06s}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button:hover{background:rgba(77,31,33,.07)}
+.seg button[aria-pressed="true"]{color:var(--card)}
+.seg button[aria-pressed="true"]:hover{background:transparent}
+
+.cta{position:relative;-webkit-appearance:none;appearance:none;max-width:100%;min-width:0;flex:none;display:flex;align-items:center;justify-content:center;width:100%;height:calc(64*var(--u));min-height:48px;border:0;background:var(--ink);color:var(--card);
+  font-size:max(13px,calc(16.45*var(--u)));letter-spacing:.18em;transition:background .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.cta:hover{background:var(--ink-hover);transform:translateY(-2px)}
+.cta:active{transform:translateY(0) scale(.99)}
+.cta .lbl{position:relative;z-index:1}
+.btns{display:flex;gap:calc(12*var(--u))}
+.btns .cta{width:auto}
+.btns #prev,.btns #next{flex:1 1 0}
+.cta.cta-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cta.cta-ghost:hover{background:rgba(77,31,33,.06)}
+.cta.cta-ghost .ripple{background:rgba(77,31,33,.14)}
+.cta:disabled{opacity:.35;pointer-events:none}
+.cta .rip{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.ripple{position:absolute;border-radius:50%;background:rgba(248,244,239,.38);pointer-events:none;transform:scale(0);animation:ripple .7s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.note{margin-top:calc(17.5*var(--u));text-align:center;text-wrap:balance;color:var(--mute);font-size:max(10px,calc(13.5*var(--u)));letter-spacing:.08em;line-height:1.78}
+
+
+/* 3D stage */
+.stage-col{grid-column:4;position:relative}
+.stage{position:relative;width:100%;flex:none;height:calc(800*var(--u))}
+.taphint{text-align:center;color:var(--hint);font-weight:400;font-size:max(13px,calc(21.6*var(--u)));letter-spacing:.16em;line-height:1.3}
+#three{position:absolute;inset:0}
+#three canvas{display:block;width:100%;height:100%;cursor:pointer}
+/* brackets around the layer being edited: appear with its bounce, gone after ~2.5s */
+.brk{position:absolute;left:0;top:0;width:var(--bw,14px);height:var(--bh,60px);pointer-events:none;opacity:0;transition:opacity .45s;will-change:transform,opacity;
+  transform:translate(var(--bx,0px),var(--by,0px))}
+.brk svg{display:block;width:100%;height:100%;overflow:visible}
+.brk path{fill:none;stroke:#494934;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.brk.on{opacity:.9}
+/* arrow pointing at the layer being edited: always shown, glides to the new layer, bobs gently */
+.lyr-arrow{position:absolute;left:0;top:0;width:calc(36*var(--u));min-width:22px;pointer-events:none;z-index:3;opacity:0;
+  transform:translate(var(--ax,0px),var(--ay,0px));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.lyr-arrow.on{opacity:1}
+.lyr-arrow svg{display:block;width:100%;height:auto;overflow:visible;animation:bob 1.6s ease-in-out infinite}
+.lyr-arrow path{fill:none;stroke:#7a5658;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@keyframes bob{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+@media (prefers-reduced-motion:reduce){.lyr-arrow svg{animation:none}}
+.no3d .lyr-arrow{display:none}
+.fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--soft);padding:16px;font-size:var(--t-cap);letter-spacing:.04em}
+.fail canvas{display:block}
+.no3d .brk,.no3d .taptip{display:none}
+/* random colours: a blue burst that keeps turning behind a white pebble; a little hop when pressed */
+.random{position:absolute;left:calc(100*var(--u));top:calc(80*var(--u));z-index:2;--s:clamp(84px,calc(118*var(--u)),124px);width:var(--s);height:var(--s);
+  padding:0;border:0;background:none;color:#aa5959;font-size:calc(var(--s) * .16);font-weight:600;line-height:1.3;letter-spacing:.12em}
+.random .rnd{position:relative;display:block;width:100%;height:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.random:hover .rnd{transform:scale(1.05)}
+.random .burst{position:absolute;inset:0;width:100%;height:100%;fill:#9db4ea;animation:spin 14s linear infinite}
+.random .blob{position:absolute;left:15.5%;top:20%;width:69%;height:61%;fill:#f4f4f4}
+.random .txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding-left:.12em}
+.random.hop .rnd{animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes hop{0%{transform:none}35%{transform:translateY(-9%) scale(1.06) rotate(-4deg)}70%{transform:translateY(2%) scale(.98) rotate(2deg)}100%{transform:none}}
+.disclaimer{color:var(--soft);font-size:max(12px,calc(21.6*var(--u)));letter-spacing:.12em;white-space:nowrap;margin-top:calc(14*var(--u));text-align:center;line-height:1.4}
+
+/* ---------- landing: banner, story, five feature blocks — phone: one 922.5-unit column (the mock's width) × --k;
+   wide screens: square pictures beside the text, alternating sides ---------- */
+#landing{--lw:min(100vw,640px);--k:calc(var(--lw) / 922.5);--gold:#d2a272;--dark:#1b0b0c;
+  background:#4d1f21;color:var(--on-dark);overflow:hidden;font-weight:400}
+#landing section{position:relative;width:var(--lw);margin:0 auto}
+#landing img,#landing video{display:block;max-width:none;-webkit-user-select:none;user-select:none}
+.lx-dd{position:absolute;height:auto;pointer-events:none}
+.lx-h2{margin:0;font:300 calc(46*var(--k))/1.36 var(--tc);letter-spacing:.1em;color:#f6ede3}
+.lx-body{margin:0;font-size:var(--t-body);line-height:1.75;letter-spacing:.06em;color:var(--on-dark)}
+.lx-body+.lx-body{margin-top:1.75em}
+/* no single character left alone on a line (where the browser can), titles balanced */
+.lx-body,.lx-note{text-wrap:pretty}
+.lx-h2{text-wrap:balance}
+.nw{white-space:nowrap}
+.lx-media{position:relative;overflow:hidden;background:#3a1718}
+.lx-media img,.lx-media video{width:100%;height:100%;object-fit:cover}
+
+/* 1 · banner: the photo melts into the dark red; title on top, choices + buttons at the foot */
+.lx-hero{display:flex;flex-direction:column;min-height:calc(1440*var(--k))}
+.lx-hero-img{position:absolute;left:0;top:0;width:100%;height:calc(1354*var(--k));object-fit:cover;object-position:50% 40%;
+  -webkit-mask-image:linear-gradient(to bottom,#000 64%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:linear-gradient(to bottom,#000 64%,rgba(0,0,0,.55) 82%,transparent 100%)}
+.lx-hero-txt{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(48*var(--k)) 0 calc(96*var(--k));
+  text-shadow:0 1px 14px rgba(40,12,12,.35)}
+.lx-logo{display:block;width:calc(470*var(--k));height:auto}
+.lx-h1{margin:calc(46*var(--k)) 0 0;font:400 calc(49*var(--k))/1.25 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.08em;color:#fff}
+.lx-h1 span{display:block}
+.lx-h1 span+span{font-size:1.09em}
+.lx-sub{margin:calc(28*var(--k)) 0 0;font-size:var(--t-lead);letter-spacing:.12em;color:#fff}
+.lx-cta{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lx-tag{margin:0 0 calc(34*var(--k));font-size:var(--t-lead);letter-spacing:.14em;color:#fff}
+.lx-btn{display:flex;align-items:center;justify-content:center;width:calc(441*var(--k));height:50px;padding-left:.1em;border:0;text-decoration:none;
+  font-size:var(--t-btn);font-weight:500;letter-spacing:.14em;cursor:pointer;text-shadow:none}
+.lx-main{background:#f7f3ef;color:#1d1112;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.lx-main:hover{background:#fff}
+.lx-main .ripple{background:rgba(77,31,33,.16)}
+.lx-sub-btn{background:rgba(247,243,239,.16);color:#f8f4ef;box-shadow:inset 0 0 0 1px rgba(247,243,239,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.lx-sub-btn:hover{background:rgba(247,243,239,.26)}
+.lx-ship{margin:calc(26*var(--k)) 0 0;font-size:var(--t-sm);letter-spacing:.1em;color:#ddd4c9}
+
+/* 2 · story */
+.lx-story{padding:calc(166*var(--k)) 0 calc(120*var(--k));text-align:center}
+.lx-feels{position:relative;width:calc(520*var(--k));margin:0 auto}
+.lx-hw{width:100%;height:auto}
+.lx-stars{width:calc(120*var(--k));left:calc(-150*var(--k));top:calc(-115*var(--k))}
+.lx-heart{width:calc(56*var(--k));right:calc(-90*var(--k));top:calc(-160*var(--k));transform:rotate(6deg)}
+.lx-words{margin-top:calc(100*var(--k))}
+.lx-mini{display:block;height:calc(200*var(--k));width:auto;margin:calc(110*var(--k)) auto 0}
+
+/* 3 · stacking like a game: a collage — the video, a paper card over its foot (a child cut-out standing on its edge),
+   two photos tucked under it */
+.lx-play{padding-bottom:calc(130*var(--k))}
+.lx-play .lx-vid{width:100%;aspect-ratio:1/1}
+.lx-vid img,.lx-vid video{position:absolute;inset:0}
+.lx-vid video{background:transparent}
+.lx-glove{width:calc(300*var(--k));left:calc(600*var(--k));top:calc(690*var(--k));z-index:3}
+.lx-card{position:relative;z-index:2;width:calc(757*var(--k));margin:calc(-107*var(--k)) 0 0 calc(51*var(--k));
+  padding:calc(66*var(--k)) calc(125*var(--k)) calc(70*var(--k)) calc(58*var(--k));background:#ece7e1}
+.lx-card .lx-h2{color:#4d1f21;white-space:nowrap}
+.lx-card .lx-body{color:#3d2b28}
+.lx-card .lx-h2+.lx-body{margin-top:calc(40*var(--k))}
+.lx-card .lx-body br{display:none}   /* narrow card: let the lines flow instead of breaking mid-sentence */
+.lx-kid{position:absolute;z-index:3;left:calc(654*var(--k));top:calc(88*var(--k));width:calc(213*var(--k));height:auto;}
+.lx-snaps{position:relative;display:flex;align-items:flex-start}
+.lx-snap{position:relative;overflow:hidden;background:#3a1718}
+.lx-snap img{width:100%;height:100%;object-fit:cover}
+.lx-left{width:calc(441*var(--k));aspect-ratio:300/380;margin-top:calc(-56*var(--k));z-index:5}   /* on top of everything */
+.lx-owner{width:calc(482*var(--k));margin-top:calc(-285*var(--k));z-index:4;background:none;overflow:visible}   /* cut-out: over the card, under the left photo */
+.lx-owner img{height:auto;object-fit:initial}
+
+/* 4 · nine colours × nine scents: two photos swapping like a GIF; the title under them */
+.lx-swap{width:100%;aspect-ratio:1/1}
+.lx-swap img{position:absolute;inset:0}
+.lx-swap .b{animation:lxswap 2.4s infinite}
+@keyframes lxswap{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+.lx-scent .lx-txt{padding:calc(56*var(--k)) calc(56*var(--k)) calc(130*var(--k))}
+.lx-nine i{font:italic 300 1.55em/1 "Cormorant Garamond","Didot","Bodoni 72",serif;margin-right:.06em;letter-spacing:0;vertical-align:-.08em}
+.lx-nine+.lx-body{margin-top:calc(40*var(--k))}
+
+/* 5 · no flame needed — 6 · gift wrapping: one dark band, words laid over the photos */
+.lx-diffuse,.lx-pack{background:var(--dark)}
+#landing .lx-band{width:100%;background:var(--dark)}
+.lx-diffuse .lx-pic{width:100%;aspect-ratio:925/1100}
+.lx-diffuse .lx-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(27,11,12,.38),transparent 22%,transparent 58%,rgba(27,11,12,.72) 82%,var(--dark))}
+.lx-diffuse .lx-h2{position:absolute;left:calc(56*var(--k));top:calc(100*var(--k));z-index:1;text-shadow:0 1px 16px rgba(30,12,10,.35)}
+.lx-diffuse .lx-txt{margin-top:calc(-290*var(--k));padding:0 calc(56*var(--k)) calc(60*var(--k))}
+.lx-diffuse .lx-body{position:relative;z-index:1}
+.lx-tree{width:calc(108*var(--k));right:calc(110*var(--k));bottom:calc(30*var(--k));z-index:1}
+.lx-pack{display:flex;flex-direction:column}
+.lx-pack .lx-txt{position:relative;z-index:1;padding:calc(200*var(--k)) calc(56*var(--k)) 0}
+.lx-pack .lx-h2{color:var(--gold);text-align:right}
+.lx-pack .lx-h2+.lx-body{margin-top:calc(60*var(--k))}
+.lx-note{margin:.2em 0 0;font-size:var(--t-body);line-height:1.75;letter-spacing:.06em;color:var(--gold)}
+.lx-pack .lx-pic{width:100%;aspect-ratio:925/1100;margin-top:calc(-330*var(--k));
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 34%);mask-image:linear-gradient(to bottom,transparent,#000 34%)}
+
+/* 7 · notice */
+.lx-notice{padding:calc(96*var(--k)) 0 calc(150*var(--k));text-align:center}
+.lx-nt{margin:0;display:flex;align-items:center;justify-content:center;gap:.7em;font:400 calc(46*var(--k))/1.2 "Faculty Glyphic",var(--optima),serif;letter-spacing:.12em;color:#f6ede3}
+.lx-nt-zh{display:flex;align-items:center;gap:.7em;font:400 var(--t-sm)/1.2 var(--tc);letter-spacing:.2em;color:var(--on-dark-2)}
+.lx-nt-zh::before{content:"";width:1px;height:1.1em;background:currentColor;opacity:.5}
+.lx-notice .lx-h2{margin-top:calc(18*var(--k))}
+.lx-marks{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(8*var(--k));margin:calc(64*var(--k)) calc(39*var(--k)) 0}
+.lx-marks .lx-media{aspect-ratio:288/481}
+.lx-notice .lx-words{margin-top:calc(56*var(--k))}
+
+@media (prefers-reduced-motion:reduce){.lx-swap .b{animation:none}}
+/* ---------- motion: things settle into place as they come into view — and again whenever they come back ---------- */
+:root{--ease-out:cubic-bezier(.16,.84,.3,1)}
+.rv-on [data-rv]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s var(--ease-out) var(--d,0ms),transform 1.2s var(--ease-out) var(--d,0ms)}
+.rv-on [data-rv].in{opacity:1;transform:none}
+/* titles rise out of a line, like a page being turned up */
+.rv-on .lx-h2[data-rv],.rv-on .lx-nt[data-rv],.rv-on .step-h[data-rv],.rv-on .lx-h1 span[data-rv]{
+  clip-path:inset(-20% -5% 100% -5%);transform:translate3d(0,.55em,0);
+  transition:opacity .6s var(--ease-out) var(--d,0ms),transform 1.2s var(--ease-out) var(--d,0ms),clip-path 1.2s var(--ease-out) var(--d,0ms)}
+.rv-on .lx-h2[data-rv].in,.rv-on .lx-nt[data-rv].in,.rv-on .step-h[data-rv].in,.rv-on .lx-h1 span[data-rv].in{clip-path:inset(-20% -5% -20% -5%);transform:none}
+/* out of view: reset at once, so the next entrance plays again */
+.rv-on [data-rv].out,.rv-on .lx-mini.out path{transition:none!important}
+/* collage pictures: laid down one after another — a short slide in, a slight turn that straightens out */
+.rv-on .lx-kid[data-rv]{transform:translate3d(22px,-14px,0) rotate(5deg);transition-delay:250ms;transition-duration:.9s,1.3s}
+.rv-on .lx-left[data-rv]{transform:translate3d(-26px,22px,0) rotate(-5deg);transition-delay:100ms;transition-duration:.9s,1.3s}
+.rv-on .lx-owner[data-rv]{transform:translate3d(30px,18px,0) rotate(3deg);transition-delay:400ms;transition-duration:.9s,1.3s}
+.rv-on .lx-kid[data-rv].in,.rv-on .lx-left[data-rv].in,.rv-on .lx-owner[data-rv].in{transform:none}
+/* the little tree builds itself, bottom layer first, the star last */
+.rv-on .lx-mini[data-rv]{transform:none}
+.rv-on .lx-mini path{opacity:0;transform:translateY(-34px);transform-box:fill-box;transform-origin:50% 100%;
+  transition:opacity .5s ease calc(var(--i)*170ms + 150ms),transform .75s cubic-bezier(.3,1.35,.5,1) calc(var(--i)*170ms + 150ms)}
+.rv-on .lx-mini.in path{opacity:1;transform:none}
+/* hand-drawn bits: barely moving, like paper in a draught */
+.lx-stars{animation:lxtw 4.8s ease-in-out infinite}
+.lx-heart{animation:lxsway 5.6s ease-in-out infinite;transform-origin:50% 90%}
+.lx-glove{animation:lxnod 6.4s ease-in-out infinite;transform-origin:85% 70%}
+.lx-tree{animation:lxsway 6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes lxtw{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(3deg) scale(1.04)}}
+@keyframes lxsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes lxnod{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.lx-stars,.lx-heart,.lx-glove,.lx-tree{animation:none}}
+
+
+/* ---------- wide screens ---------- */
+@media (min-width:1280px){
+  #landing{--lw:calc(1320*var(--u))}
+  .lx-h2{font-size:max(20px,calc(34*var(--u)));line-height:1.45}
+  .lx-body{line-height:2}
+  .lx-row{display:grid;grid-template-columns:calc(720*var(--u)) 1fr;column-gap:calc(130*var(--u));align-items:center;padding:calc(110*var(--u)) 0}
+  .lx-row.flip{grid-template-columns:1fr calc(720*var(--u))}
+  .lx-row .lx-media{width:100%;aspect-ratio:1/1;margin:0}
+
+  /* 1 · banner: words | square photo */
+  #landing .lx-hero{width:100%;min-height:0;display:grid;grid-template-columns:1fr min(calc(880*var(--u)),56vw);flex-direction:row}
+  .lx-hero-img{position:relative;grid-column:2;grid-row:1;width:100%;height:auto;aspect-ratio:1/1;-webkit-mask-image:none;mask-image:none;object-position:50% 46%}
+  .lx-hero-txt{grid-column:1;grid-row:1;justify-content:center;padding:calc(60*var(--u)) calc(60*var(--u));text-shadow:none}
+  .lx-logo{width:calc(430*var(--u))}
+  .lx-h1{margin-top:calc(44*var(--u));font-size:calc(50*var(--u))}
+  .lx-sub{margin-top:calc(26*var(--u))}
+  .lx-cta{margin-top:calc(96*var(--u));display:grid;grid-template-columns:auto auto;gap:calc(16*var(--u))}
+  .lx-tag,.lx-ship{grid-column:1 / -1;justify-self:center}
+  .lx-tag{margin-bottom:calc(14*var(--u))}
+  .lx-btn{width:calc(260*var(--u));height:calc(64*var(--u));min-height:48px}
+  .lx-ship{margin-top:calc(10*var(--u))}
+
+  /* 2 · story */
+  .lx-story{padding:calc(170*var(--u)) 0 calc(120*var(--u))}
+  .lx-feels{width:calc(560*var(--u))}
+  .lx-stars{width:calc(110*var(--u));left:calc(-150*var(--u));top:calc(-80*var(--u))}
+  .lx-heart{width:calc(50*var(--u));right:calc(-90*var(--u));top:calc(-110*var(--u))}
+  .lx-words{margin-top:calc(90*var(--u))}
+  .lx-mini{height:calc(120*var(--u));margin-top:calc(100*var(--u))}
+
+  /* 3 · collage — the mock-up's exact layout: measured on a 1356px-wide screen and scaled with the window
+     (--c = one mock-up pixel), so it keeps the same proportions on every screen */
+  #landing .lx-play{--c:calc(720*var(--u) / 532);   /* video = the same size as the nine-scents photo */
+    display:block;width:calc(1178*var(--c));height:calc(640*var(--c));
+    margin:calc(110*var(--c)) auto calc(110*var(--c));padding:0}
+  .lx-play>*{position:absolute}
+  .lx-play .lx-vid{left:0;top:0;width:calc(532*var(--c))}
+  .lx-card{left:calc(459*var(--c));top:calc(52*var(--c));width:calc(480*var(--c));min-height:calc(347*var(--c));margin:0;
+    padding:calc(34*var(--c)) calc(70*var(--c)) calc(40*var(--c)) calc(31*var(--c))}
+  .lx-card .lx-h2+.lx-body{margin-top:calc(32*var(--u))}   /* same type and spacing as every other block */
+  .lx-card .lx-body br{display:none}
+  .lx-kid{left:auto;right:calc(-50*var(--c));top:calc(-30*var(--c));width:calc(100*var(--c))}
+  .lx-glove{display:none}
+  #landing .lx-dd{display:none}   /* hand-drawn doodles: phone only */
+  .lx-snaps{position:static}
+  .lx-left{position:absolute;left:calc(560*var(--c));top:calc(377*var(--c));width:calc(209*var(--c));aspect-ratio:209/262;margin:0}
+  .lx-owner{position:absolute;left:calc(860*var(--c));top:calc(140*var(--c));width:calc(298*var(--c));margin:0}
+
+  /* 4 · words | swapping photos */
+  .lx-scent .lx-swap{grid-column:2;grid-row:1}
+  .lx-scent .lx-txt{grid-column:1;grid-row:1;padding:0}
+  .lx-nine+.lx-body{margin-top:calc(32*var(--u))}
+
+  /* 5 · square photo | words — 6 · words | square photo, on the dark band */
+  .lx-diffuse .lx-pic,.lx-pack .lx-pic{aspect-ratio:1/1;margin:0;-webkit-mask-image:none;mask-image:none}
+  .lx-diffuse .lx-pic::after{display:none}
+  .lx-diffuse .lx-h2{position:static;text-shadow:none}
+  .lx-diffuse .lx-txt{position:relative;margin:0;padding:0}
+  .lx-diffuse .lx-txt .lx-h2+.lx-body{margin-top:calc(44*var(--u))}
+  .lx-tree{width:calc(84*var(--u));right:auto;left:calc(400*var(--u));bottom:calc(-60*var(--u))}
+  #landing .lx-pack{padding-top:0}
+  .lx-pack .lx-txt{padding:0}
+  .lx-pack .lx-h2{text-align:left;white-space:nowrap}
+  .lx-pack .lx-h2+.lx-body{margin-top:calc(44*var(--u))}
+
+  /* 7 · notice */
+  /* notice: the four close-ups | the words, compact so STEP 1 shows right under it */
+  #landing .lx-notice{display:grid;grid-template-columns:calc(640*var(--u)) 1fr;grid-template-rows:auto auto 1fr;column-gap:calc(130*var(--u));
+    align-items:start;text-align:left;padding:calc(110*var(--u)) 0 calc(120*var(--u))}
+  .lx-nt{grid-column:2;grid-row:1;justify-content:flex-start;font-size:calc(40*var(--u))}
+  .lx-notice .lx-h2{grid-column:2;grid-row:2;margin-top:calc(14*var(--u))}
+  .lx-marks{grid-column:1;grid-row:1 / 4;margin:0;gap:calc(12*var(--u))}
+  .lx-notice .lx-words{grid-column:2;grid-row:3;margin-top:calc(36*var(--u))}
+}
+
+/* ---------- phone editor: positions and spacing measured from the phone mock (386 px wide) ---------- */
+@media (max-width:1279px){
+  #editorPage{--m:calc(min(100vw,480px) / 386)}
+  #editorPage #edFrame.ed{padding:0 0 calc(28*var(--m))}
+  #editorPage .ed-head{padding:0}
+  #editorPage   #editorPage   #editorPage .sub{margin-top:calc(24.6*var(--m));font-size:calc(13*var(--m));font-weight:500;line-height:1;letter-spacing:.06em;color:var(--ink);padding:0 10px}
+  #editorPage .taphint{display:none}
+  #editorPage .ed .stage-col{margin-top:calc(27*var(--m))}
+  #editorPage .stage{height:calc(340*var(--m))}
+  #editorPage .progress{--pi:calc(34*var(--m));--sg:calc(8*var(--m));left:calc(34*var(--m));top:50%;transform:translateY(-50%)}
+  #editorPage .progress button{font-size:calc(16.5*var(--m));border-color:#472222;border-width:1px}
+  #editorPage .random{--s:calc(62*var(--m));left:calc(256*var(--m));top:calc(24*var(--m));right:auto;bottom:auto;font-size:calc(10.5*var(--m))}
+  #editorPage .disclaimer{margin-top:0;white-space:normal;font-size:calc(12.5*var(--m));font-weight:500;line-height:1.7;letter-spacing:.12em;color:#b39a80;padding:0 8px}
+  #editorPage .dk{display:none}
+  #editorPage .mb{display:inline}
+  #editorPage .ed #editCard{margin:calc(10.5*var(--m)) calc(22*var(--m)) 0}
+}
+
+/* landing buttons move like the editor buttons: lift on hover, ripple on press */
+.rb{position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.rb:hover{transform:translateY(-2px)}
+.rb:active{transform:translateY(0) scale(.99)}
+.rb .lbl{position:relative;z-index:1}
+.rb .rip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+
+/* editor: prev / next share the width; "finish" underneath is always there (blush, Christmas red) */
+.cta.cta-finish{margin-top:calc(12*var(--u));background:#af9781;color:#fff;transition:background .35s,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.cta.cta-finish:hover{background:#9a8069;box-shadow:0 8px 20px rgba(110,80,60,.22)}
+/* after the first confirm, edits refill the field: the button turns a deeper brown and says so */
+.cta.cta-finish .ripple{background:rgba(255,255,255,.35)}
+.cta:disabled{opacity:.35;pointer-events:none}
+@media (max-width:1279px){
+  .cta.cta-finish{margin-top:10px}
+}
+
+/* random: a sticker by the tree — desktop: top-left of the tree, next to the circles; phone: top-right, close to the star */
+#editorPage .stage .random{left:calc(84*var(--u));top:calc(30*var(--u));right:auto;bottom:auto;--s:clamp(84px,calc(118*var(--u)),124px);z-index:5;
+  filter:drop-shadow(0 4px 8px rgba(77,31,33,.16))}
+@media (max-width:1279px){
+  #editorPage .stage .random{--s:68px;left:calc(50% + 44*var(--m));top:calc(16*var(--m));font-size:11.5px}
+}
+/* final section: white, so it runs straight into the shop page below — handwritten line + three short lines */
+#finalPage{background:var(--bg);padding:calc(80*var(--u)) 16px calc(72*var(--u))}
+/* in the shop, any rounding sliver under the last section shows white (not a beige line) */
+#editorPage{background:var(--bg)}
+html.embedded,html.embedded body{background:var(--bg)}
+/* never wider than the shop's iframe: iOS grows an iframe to its content, which pushed the shop page sideways */
+html.embedded,html.embedded body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+#colorLabel{max-width:100%}
+.fin{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:560px;margin:0 auto}
+.fin-h{margin-top:calc(36*var(--u));font-size:var(--t-lead);letter-spacing:.08em;color:var(--ink);line-height:1.5}
+.fin .thanks{margin-top:calc(12*var(--u));font-size:var(--t-body);line-height:1.9;letter-spacing:.05em;color:var(--ink)}
+.thanks em{font-style:normal;color:var(--alert)}
+.fin #copyAll{margin-top:calc(28*var(--u))}
+.fin .cta{width:100%}
+.cta[hidden]{display:none}
+@media (max-width:1279px){
+  #finalPage{padding:36px 16px 32px}
+    .fin-h{margin-top:20px}
+  .fin .thanks{margin-top:6px}
+  .fin #copyAll{margin-top:18px}
+}
+
+/* price by the finish button */
+.price{display:flex;align-items:baseline;justify-content:center;gap:.7em;margin-top:calc(18*var(--u));color:var(--ink);font-size:var(--t-sm);letter-spacing:.06em}
+.price .tag{font-size:calc(var(--t-cap) * 1.12);color:#fff;background:#a01f1f;padding:.15em .6em;letter-spacing:.08em}
+.price b{font-weight:500;font-size:1.5em;letter-spacing:.03em}
+.price s{color:var(--soft);font-size:var(--t-cap)}
+#editorPage .cta.cta-finish{margin-top:calc(10*var(--u))}
+/* scent overview: one line when closed, a list of nine when open (tap a row = choose that colour) */
+.scent-tg{display:flex;align-items:center;gap:.4em;margin:calc(12*var(--u)) auto 0;background:none;border:0;padding:4px 0;font:inherit;font-size:var(--t-cap);color:var(--soft);letter-spacing:.08em}
+.scent-tg span{font-size:1.1em;transition:transform .3s}
+.scent-tg[aria-expanded="true"] span{transform:rotate(45deg)}
+.scents{list-style:none;margin:calc(10*var(--u)) 0 0;padding:0;display:grid;gap:calc(8*var(--u))}
+.scents button{display:grid;grid-template-columns:calc(54*var(--u)) 1fr;width:100%;min-height:calc(54*var(--u));padding:0;border:1px solid var(--rule);background:#fbf9f6;text-align:left;font:inherit;color:var(--ink);transition:border-color .25s,background .25s}
+.scents button:hover{border-color:rgba(77,31,33,.45)}
+.scents button[aria-pressed="true"]{border-color:var(--ink);background:#fff}
+.scents .blk{display:block;align-self:stretch;box-shadow:inset -1px 0 0 rgba(0,0,0,.04)}
+.scents .tx{padding:calc(9*var(--u)) calc(14*var(--u));display:flex;flex-direction:column;justify-content:center;gap:2px}
+.scents .nm{font-weight:500;font-size:var(--t-sm);letter-spacing:.1em}
+.scents .nm .em{margin-right:.45em;letter-spacing:0}
+.scents .fm{font-size:var(--t-cap);color:var(--soft);letter-spacing:.04em;line-height:1.5}
+@media (max-width:1279px){
+  .scents button{grid-template-columns:44px 1fr;min-height:48px}
+  .scents .tx{padding:7px 12px}
+  .price{margin-top:12px}
+}
+/* 3D loader: six wax rings stack up, then start over */
+.loader{position:absolute;inset:0;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:3px;transition:opacity .5s}
+#three.ready .loader{opacity:0;pointer-events:none}
+.loader span{display:block;height:calc(var(--h,14px));border-radius:50%;opacity:0;animation:stack 2.4s cubic-bezier(.3,1.4,.5,1) infinite}
+.loader span:nth-child(1){width:64px;--h:18px;background:#353a25;animation-delay:0s}
+.loader span:nth-child(2){width:56px;--h:17px;background:#fcf8f5;box-shadow:inset 0 0 0 1px #e4d5c2;animation-delay:.18s}
+.loader span:nth-child(3){width:48px;--h:16px;background:#94a6aa;animation-delay:.36s}
+.loader span:nth-child(4){width:40px;--h:15px;background:#5c2021;animation-delay:.54s}
+.loader span:nth-child(5){width:32px;--h:14px;background:#b4967e;animation-delay:.72s}
+.loader span:nth-child(6){width:18px;--h:16px;border-radius:3px;transform-origin:center;background:#353a25;animation-delay:.9s}
+.loader p{order:-1;margin-top:14px;font-size:var(--t-cap);color:var(--soft);letter-spacing:.12em}
+@keyframes stack{0%{opacity:0;transform:translateY(-18px)}12%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+/* first visit: the tree layers hop one by one and the circles answer, so people see they can tap them */
+.progress button.ping{animation:ping .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ping{40%{transform:scale(1.22);background:rgba(77,31,33,.12)}}
+
+/* the "tap the tree" tip: a hand tapping over the tree + a short line */
+.taptip{position:absolute;left:50%;top:38%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+  opacity:0;transform:translate(-50%,8px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.taptip.show{opacity:1;transform:translate(-50%,0)}
+.taptip .tap-hand{box-sizing:content-box;width:auto;height:calc(34*var(--u));min-height:28px;aspect-ratio:26/50;padding:12px 19px;border-radius:50%;background:#fff;fill:var(--ink);box-shadow:0 4px 14px rgba(77,31,33,.18)}
+.taptip.show .tap-hand{animation:tap 1.1s cubic-bezier(.4,0,.2,1) .2s 5}
+.taptip span{white-space:nowrap;background:rgba(255,255,255,.94);color:var(--ink);font-size:var(--t-sm);letter-spacing:.06em;padding:.45em 1.1em;border-radius:99px;box-shadow:0 4px 14px rgba(77,31,33,.14)}
+@keyframes tap{0%,100%{transform:none}40%{transform:translateY(7px) scale(.9)}55%{transform:translateY(7px) scale(.9)}}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- phone / portrait ---------- */
+@media (max-width:1279px){
+  :root{--u:1px}
+  .frame{width:auto;min-height:0;display:flex;flex-direction:column;align-items:center;
+    padding:calc(18px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 32px max(12px,env(safe-area-inset-left,0px))}
+  /* phone: head; steps in a column on the left of the tree; hint; then the option card */
+  #editorPage .ed{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:0;align-items:start;
+    padding:calc(22px + env(safe-area-inset-top,0px)) 0 28px max(0px,env(safe-area-inset-left,0px));width:auto;max-width:760px;margin:0 auto}
+  .ed>*{width:auto;max-width:none}
+  .ed-head{grid-column:1 / -1;grid-row:1;padding:0 16px}
+    .sub{margin-top:8px;font-size:13px;letter-spacing:.1em}
+  .lead{margin-top:10px;font-size:12px;letter-spacing:.06em;line-height:1.75}
+  .lhead{text-align:center;margin-bottom:8px}
+  .lnum{font-size:16px;letter-spacing:.1em}
+  .ed .stage-col{grid-column:1 / -1;grid-row:2;margin:14px 0 0;align-self:start;position:relative}
+  .disclaimer{margin-top:4px;font-size:min(12.5px,3.15vw);letter-spacing:.04em;white-space:nowrap;padding:0 8px}
+  .ed #editCard{grid-column:1 / -1;grid-row:3;margin:14px 12px 0;display:block}
+    .card-in{height:auto;min-height:0;padding:16px 20px 8px}
+  .label{font-size:12.5px;letter-spacing:.04em;gap:2px 5px;flex-wrap:wrap}
+  .label .ico{margin-right:-1px}
+  .label .desc{flex-basis:100%;font-size:11px;white-space:normal;display:flex;flex-direction:column;line-height:1.6;margin-top:3px}
+  .label .desc .cs::before{content:"香氣："}.label .desc .cs::after{content:""}
+  .sec,.sec:first-of-type{margin-top:16px}
+  .indent{padding-left:0;margin-top:9px}
+  .swatches{grid-template-columns:repeat(3,minmax(0,39px));gap:8px 9px}
+  .sw{width:100%;height:auto;aspect-ratio:1}
+  .sw::after{inset:-3px;border-width:1.25px}
+  .seg{display:flex;width:127px}
+  .seg button{flex:1;width:auto;height:33px;font-size:12px;letter-spacing:.05em}
+  .swap{margin-bottom:22px}
+  .cta{height:50px;font-size:14px;letter-spacing:.08em;margin-top:0}
+  .note{font-size:11px;letter-spacing:.02em;line-height:1.7;text-wrap:balance;margin-top:10px}
+  /* inside the card: name centred on top, colours left, splatter right */
+  #layerView .label .desc{flex-basis:auto;flex-direction:row;margin-top:0}
+  #layerView .label .desc .cs::before{content:"（"}#layerView .label .desc .cs::after{content:"）"}
+  #colors{display:flex;flex-wrap:wrap;justify-content:center;max-width:231px;margin:0 auto}
+  #colors .sw{width:39px;flex:none}
+  #layerView .label{justify-content:center}
+  #layerView .swatches{justify-content:center}
+  #layerView .seg{margin:0 auto}
+}
+@media (max-width:1279px){
+  /* compact: title, steps beside a centred tree, then the option card — fits between the shop's bars */
+  #editorPage .ed{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  #editorPage{overflow-x:clip}
+  .progress{--pi:27px;--sg:5px;left:12px;top:50%;transform:translateY(-50%)}
+  .ed .stage-col{margin-top:14px}
+  .ed #editCard,.ed .stage-col{min-height:0}
+  .stage{flex:none;height:256px;min-height:0}
+  .taphint{position:absolute;left:0;right:0;top:0;z-index:2;font-size:13px;letter-spacing:.12em;pointer-events:none}
+  .random{--s:60px;font-size:10px;left:48px;top:16px}
+  .sub,.taphint,.disclaimer{width:max-content;max-width:100%;margin-left:auto;margin-right:auto}
+  .taphint{left:50%;right:auto;transform:translateX(-50%)}
+  .ed #editCard{margin-top:8px}
+  .card-in{padding:14px 8px 4px}
+  .swap{margin-bottom:16px}
+  /* one centred column: colours, then 潑墨效果 (無/有), its colours appear underneath when 有 */
+  #layerView{display:flex;flex-direction:column;align-items:center}
+  #layerView .sec{margin-top:0}
+  #layerView .indent{margin-top:8px}
+  #colors{display:flex;flex-wrap:nowrap;max-width:none;gap:5px;margin:0 auto}
+  #colors .sw{width:30px;flex:none}
+  #layerView .sec:nth-of-type(2){display:flex;align-items:center;gap:10px;margin-top:20px}
+  #layerView .sec:nth-of-type(2) .indent{margin-top:0}
+  #layerView #splatOpts{display:flex;align-items:center;gap:10px;margin-top:10px}
+  #layerView #splatOpts[hidden]{display:none}
+  #layerView #splatOpts .indent{margin-top:0}
+  #splatColors{display:flex;gap:6px}
+  #splatColors .sw{width:30px;flex:none}
+  #layerView #splatOpts .label .desc{flex-basis:auto}
+  .seg{width:104px}
+  .seg button{height:30px}
+  .cta{height:50px}
+}
+@media (max-width:359px){
+  #colors .sw{width:27px}
+  #colors{gap:4px}
+  #editCard .label{flex-wrap:wrap;row-gap:4px}
+  #editCard .label .desc{flex-basis:100%;overflow:visible}
+}
+
+/* ================= typography: one scale for the whole page =================
+   heading → lead → body → small (labels, secondary lines) → caption (notes); buttons share one style.
+   Chinese set quietly: regular weight for reading, medium only for labels and buttons, modest tracking. */
+:root{
+  --t-h:max(19px,calc(28*var(--u)));
+  --t-lead:max(15px,calc(21*var(--u)));
+  --t-body:max(14px,calc(18*var(--u)));
+  --t-sm:max(13px,calc(16*var(--u)));
+  --t-cap:max(11px,calc(14*var(--u)));
+  --t-btn:max(14px,calc(17*var(--u)));
+  --on-dark:#f3eadf;--on-dark-2:#cdbfb1;
+}
+@media (max-width:1279px){:root{--t-h:19px;--t-lead:15px;--t-body:14px;--t-sm:12.5px;--t-cap:11px;--t-btn:15px}}
+body{font-weight:400}
+/* editor */
+#editorPage .sub{font-size:var(--t-lead);font-weight:400;letter-spacing:.08em;color:var(--ink)}
+#editorPage .taphint{font-size:var(--t-sm);font-weight:400;letter-spacing:.1em;color:var(--soft)}
+#editorPage .disclaimer{font-size:var(--t-body);font-weight:400;letter-spacing:.06em;color:var(--soft)}
+#editorPage .lnum{font-size:var(--t-h);font-weight:400;letter-spacing:.1em}
+#editorPage .label{font-size:var(--t-sm);font-weight:500;letter-spacing:.06em}
+#editorPage .label .desc{font-size:var(--t-cap);font-weight:400;letter-spacing:.03em;color:var(--soft)}
+#editorPage #colorLabel .desc{font-size:var(--t-sm);letter-spacing:.04em;display:inline-flex;flex-direction:row;gap:.5em;align-items:baseline}
+#editorPage #colorLabel .desc .cn{font-weight:700}
+#editorPage #colorLabel .desc .cs::before,#editorPage #colorLabel .desc .cs::after{content:none}
+@media (max-width:1279px){
+  #editorPage #colorLabel{flex-wrap:wrap;white-space:normal;justify-content:center;row-gap:4px}
+  #editorPage #colorLabel .desc{flex-basis:100%;justify-content:center;margin-top:0}
+}
+#editorPage .seg button{font-size:var(--t-sm);font-weight:400;letter-spacing:.08em}
+.cta{font-size:var(--t-btn);font-weight:500;letter-spacing:.1em}
+#editorPage .note{font-size:var(--t-cap);letter-spacing:.02em;line-height:1.75}
+@media (max-width:1279px){
+  /* the phone editor keeps the mock's measured sizes for these two lines */
+  #editorPage .sub{font-size:calc(13*var(--m));font-weight:500;letter-spacing:.06em}
+  #editorPage .disclaimer{font-size:calc(12.5*var(--m));font-weight:400;letter-spacing:.1em;color:#a98e75}
+  #editorPage .note{font-size:10.5px;letter-spacing:0}
+  #editorPage #colors{--cw:min(calc(100vw - 24px),420px);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;width:var(--cw);max-width:none;margin-left:calc((100% - var(--cw)) / 2)}
+  #editorPage #colors .sw{width:100%;height:auto;aspect-ratio:1}
+}
+
+/* option card rhythm: 3 groups (colour & scent · splatter · actions); small steps inside a group, big steps between groups */
+#editorPage .lhead{margin-bottom:calc(22*var(--u))}
+#editorPage #scentTg{margin-top:calc(14*var(--u))}
+#editorPage #layerView .sec:nth-of-type(2){margin-top:calc(40*var(--u))}
+#editorPage #layerView #splatOpts{margin-top:calc(20*var(--u))}
+#editorPage #act{margin-top:calc(30*var(--u))}
+#editorPage .price{margin-top:calc(28*var(--u))}
+#editorPage .cta.cta-finish{margin-top:calc(16*var(--u))}
+#editorPage .note{margin-top:calc(18*var(--u))}
+@media (max-width:1279px){
+  #editorPage .lhead{margin-bottom:14px}
+  #editorPage #scentTg{margin-top:10px}
+  #editorPage #layerView .sec:nth-of-type(2){margin-top:26px}
+  #editorPage #layerView #splatOpts{margin-top:14px}
+  #editorPage #act{margin-top:18px}
+  #editorPage .price{margin-top:22px}
+  #editorPage .cta.cta-finish{margin-top:12px}
+  #editorPage .note{margin-top:14px}
+}
+
+/* STEP 1. / 2. / 3. headings (Faculty Glyphic, like the landing's STEP), big; the Chinese line under them stays small */
+.step-h{margin:0;font:400 calc(66.8*var(--u))/1 "Faculty Glyphic",var(--optima);letter-spacing:.03em;color:var(--ink)}
+.ed-head .sub{margin-top:calc(26*var(--u))}
+.fin .step-h{margin-bottom:calc(34*var(--u))}
+.fin-next{margin-top:calc(110*var(--u));display:flex;flex-direction:column;align-items:center}
+.step-sub{margin-top:calc(26*var(--u));font-size:var(--t-lead);font-weight:400;letter-spacing:.08em;color:var(--ink);line-height:1}
+#finalPage{padding-bottom:calc(40*var(--u))}
+@media (max-width:1279px){
+  #editorPage .step-h{margin-top:calc(32*var(--m));font-size:calc(41.5*var(--m))}
+  #editorPage .sub{margin-top:calc(16*var(--m))}
+  .fin .step-h,.fin-next .step-h{font-size:calc(41.5*min(100vw,480px)/386)}
+  .fin .step-h{margin-bottom:22px}
+  .fin-next{margin-top:64px}
+  .step-sub{margin-top:calc(16*min(100vw,480px)/386);font-size:calc(13*min(100vw,480px)/386);font-weight:500;letter-spacing:.06em}
+  #finalPage{padding-bottom:20px}
+}
+.fin-next .step-h{margin-bottom:0}
+
+/* the save button in the option card: the most visible thing in the card */
+#editorPage #finish{background:#993d3d;box-shadow:0 6px 16px rgba(153,61,61,.22)}
+#editorPage #finish:hover{background:#86302f;box-shadow:0 10px 22px rgba(153,61,61,.3)}
+/* final section: STEP 2 + handwriting on top; thank-you (left) and the six layers (right) side by side on wide screens */
+.fin-row{width:100%;margin-top:0;display:flex;flex-direction:column;align-items:center}
+.fin-sum{width:100%;margin:calc(18*var(--u)) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;text-align:left}
+.fin-sum li{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;padding:6px 0;border-bottom:1px solid rgba(77,31,33,.1);min-width:0}
+.fin-sum .chip{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);position:relative;overflow:hidden}
+.fin-sum .chip i{position:absolute;width:4px;height:4px;border-radius:50%}
+.fin-sum .t{font-size:var(--t-sm);letter-spacing:.04em;color:var(--ink);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-sum .t b{font-weight:500;margin-right:.45em}
+.fin-sum .t small{display:block;font-size:var(--t-cap);color:var(--soft);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:1280px){
+  .fin{max-width:none;width:calc(1100*var(--u))}
+  .fin-row{flex-direction:row;align-items:center;justify-content:center;gap:calc(80*var(--u))}
+  .fin-row .fin-say{flex:0 0 calc(380*var(--u));text-align:left}
+  .fin-row .fin-say .fin-h{margin-top:0}
+  .fin-sum{flex:0 0 calc(560*var(--u));margin:0;gap:4px calc(28*var(--u))}
+}
+
+/* after saving: the reminder under the button reads clearly */
+#editorPage #cardNote{color:#993d3d;font-size:var(--t-sm);letter-spacing:.04em;font-weight:500}
+@media (max-width:1279px){#editorPage #cardNote{font-size:12.5px}}
+.fin-h[hidden],.fin-sum[hidden]{display:none}
+#finMsg .ok{font-weight:700;color:#993d3d}
+/* STEP 1 folded after saving: only its heading stays */
+/* finished: the 3D tree stays (it can still be turned), the editing tools go */
+#edFrame.folded #editCard,#edFrame.folded .taphint,#edFrame.folded .progress,#edFrame.folded .random,#edFrame.folded .lyr-arrow,#edFrame.folded .brk{display:none}
+#edFrame.folded{min-height:0}
+#edFrame.leaving .taphint,#edFrame.leaving .progress,#edFrame.leaving .random,#edFrame.leaving .lyr-arrow{opacity:0!important;transform:translate3d(0,-10px,0);transition:opacity .45s ease,transform .6s var(--ease-out)}
+#edFrame.leaving .brk{opacity:0!important}
+#editCard.away{transition:opacity .5s ease,transform .8s var(--ease-out)}
+.ed-head .sub.swap{opacity:0;transform:translate3d(0,6px,0)}
+.ed-head .sub{transition:opacity .4s ease,transform .5s var(--ease-out)}
+@media (min-width:1280px){
+  #edFrame.folded .stage-col{grid-column:2 / 5;justify-self:center;width:calc(727*var(--u))}
+}
+.fin #reEdit{margin-top:calc(14*var(--u));width:100%}
+.fin #copyAll+#reEdit[hidden]{display:none}
+/* only one line in STEP 2 (nothing saved yet): centre it */
+.fin-row.solo .fin-say{flex:none;text-align:center}
+.fin-row.solo .thanks{margin-top:0}
+</style>
+
+</head>
+<body>
+<!--BODY-->
+<div id="landing">
+<section class="lx-sets" aria-label="老闆娘搭配款">
+  <div class="st-row">
+    <figure class="st-card bottom">
+      <img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/a01.jpg?tr=w-1080" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/a01.jpg?tr=w-640 640w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/a01.jpg?tr=w-1080 1080w" sizes="(min-width:1280px) 600px, 100vw" alt="" loading="lazy" decoding="async" style="object-position:50% 55.6%">
+      <svg class="st-lines" viewBox="0 0 1080 1650" preserveAspectRatio="none" aria-hidden="true"><path d="M408 671 Q439 689 470 671 C 487 651 462 643 465 662 S 492 694 514 688"/><path d="M689 724 Q678 758 667 757 C 684 738 659 729 662 749 S 636 797 605 791"/><path d="M312 925 Q394 933 475 901"/><path d="M634 954 Q674 983 715 992"/></svg>
+      <div class="st-lab l" style="left:17.51%;top:35.71%"><b>聖誕紅</b><span>花果調・黑莓與無花果</span></div><div class="st-lab r" style="left:65.16%;top:42.98%"><b>諾貝松綠</b><span>木質調・皮革與岩蘭草</span></div><div class="st-lab l" style="left:11.64%;top:49.67%"><b>胡桃木咖</b><span>木質調・雪松與紅茶</span></div><div class="st-lab r" style="left:67.56%;top:59.27%"><b>象牙白</b><span>木質調・微甜奶香</span></div>
+      <figcaption class="st-head"><p class="st-tag">（（聖誕節必有的莓果木質調））</p><p class="st-name" style="color:#dba98b">聖誕紅綠款</p></figcaption>
+    </figure>
+    <figure class="st-card top">
+      <img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/a02.jpg?tr=w-1080" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/a02.jpg?tr=w-640 640w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/a02.jpg?tr=w-1080 1080w" sizes="(min-width:1280px) 600px, 100vw" alt="" loading="lazy" decoding="async" style="object-position:50% 0.0%">
+      <svg class="st-lines" viewBox="0 0 1080 1650" preserveAspectRatio="none" aria-hidden="true"><path d="M355 1114 Q389 1124 422 1099 C 439 1080 414 1071 417 1091 S 441 1100 459 1094"/><path d="M658 1123 Q641 1156 624 1152 C 641 1132 616 1124 618 1144 S 598 1196 571 1190"/><path d="M686 1258 Q636 1284 586 1286"/><path d="M278 1334 Q326 1367 374 1363 C 391 1344 366 1335 369 1355 S 396 1374 418 1368"/><path d="M600 1483 Q638 1509 677 1517"/></svg>
+      <div class="st-lab l" style="left:18.22%;top:66.04%"><b>暖米咖</b><span>木質調・溫暖檀香</span></div><div class="st-lab r" style="left:62.22%;top:65.63%"><b>寶寶藍</b><span>麝香調・肌膚香</span></div><div class="st-lab r" style="left:66.67%;top:74.18%"><b>裸米</b><span>麝香調・海鹽與亞麻</span></div><div class="st-lab l" style="left:13.16%;top:75.93%"><b>象牙白</b><span>奶香調・溫柔奶香</span></div><div class="st-lab r" style="left:63.29%;top:89.89%"><b>煙灰藍</b><span>鹽香調・海鹽與雪松</span></div>
+      <figcaption class="st-head"><p class="st-tag">（（冬日甜妹的中性香水調））</p><p class="st-name" style="color:#a8c3cf">冬日藍白款</p></figcaption>
+    </figure>
+  </div>
+  <div class="gl" role="list"><div class="gl-item" role="listitem"><img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/14.jpg?tr=w-700" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/14.jpg?tr=w-500 500w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/14.jpg?tr=w-900 900w" sizes="(min-width:1280px) 420px, 100vw" alt="" loading="lazy" decoding="async"></div><div class="gl-item" role="listitem"><img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/23.jpg?tr=w-700" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/23.jpg?tr=w-500 500w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/23.jpg?tr=w-900 900w" sizes="(min-width:1280px) 420px, 100vw" alt="" loading="lazy" decoding="async"></div><div class="gl-item" role="listitem"><img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/18.jpg?tr=w-700" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/18.jpg?tr=w-500 500w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/18.jpg?tr=w-900 900w" sizes="(min-width:1280px) 420px, 100vw" alt="" loading="lazy" decoding="async"></div><div class="gl-item" role="listitem"><img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/24.jpg?tr=w-700" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/24.jpg?tr=w-500 500w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/24.jpg?tr=w-900 900w" sizes="(min-width:1280px) 420px, 100vw" alt="" loading="lazy" decoding="async"></div><div class="gl-item" role="listitem"><img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/15.jpg?tr=w-700" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/15.jpg?tr=w-500 500w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/15.jpg?tr=w-900 900w" sizes="(min-width:1280px) 420px, 100vw" alt="" loading="lazy" decoding="async"></div><div class="gl-item" role="listitem"><img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/20.jpg?tr=w-700" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/20.jpg?tr=w-500 500w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/20.jpg?tr=w-900 900w" sizes="(min-width:1280px) 420px, 100vw" alt="" loading="lazy" decoding="async"></div><div class="gl-item" role="listitem"><img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/17.jpg?tr=w-700" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/17.jpg?tr=w-500 500w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/17.jpg?tr=w-900 900w" sizes="(min-width:1280px) 420px, 100vw" alt="" loading="lazy" decoding="async"></div></div>
+</section>
+</div>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- ripple feedback on the main buttons ---------- */
+// change a button's text without removing ripples that are still animating inside it
+function prepCta(b){if(b.querySelector('.lbl'))return;const t=b.textContent;b.innerHTML='<span class="rip" aria-hidden="true"></span><span class="lbl"></span>';b.lastChild.textContent=t}
+document.querySelectorAll('.cta,.rb').forEach(prepCta);
+function setLabel(b,text){prepCta(b);b.querySelector('.lbl').textContent=text}
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.cta,.rb');if(!b||reduce)return;
+  const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const d=2*Math.max(Math.hypot(x,y),Math.hypot(r.width-x,y),Math.hypot(x,r.height-y),Math.hypot(r.width-x,r.height-y));
+  const sp=document.createElement('span');sp.className='ripple';
+  sp.style.cssText=`width:${d}px;height:${d}px;left:${x-d/2}px;top:${y-d/2}px`;
+  sp.addEventListener('animationend',()=>sp.remove());prepCta(b);b.querySelector('.rip').appendChild(sp);
+});
+
+
+/* ---------- embedded in the shop (BVshop iframe): report height, scroll the shop page ---------- */
+const EMBED=window.parent!==window;
+if(EMBED){
+  document.documentElement.classList.add('embedded');
+  let last=0;
+  const report=()=>{const h=Math.ceil(document.body.getBoundingClientRect().height);
+    if(h&&Math.abs(h-last)>1){last=h;try{parent.postMessage({ispBannerHeight:h},'*')}catch(e){}}};
+  new ResizeObserver(report).observe(document.body);
+  addEventListener('load',report);setTimeout(report,800);
+}
+
+/* motion: reveal once as things come into view (skipped for reduced motion / old browsers: everything simply shows) */
+(function(){if(reduce||!('IntersectionObserver' in window))return;
+  const els=document.querySelectorAll('[data-rv]');document.documentElement.classList.add('rv-on');
+  // titles are clipped while hidden, so their parent is watched for them
+  const CLIP='.lx-h2,.lx-nt,.step-h,.lx-h1 span',watch=new Map();
+  els.forEach(e=>{const w=e.matches(CLIP)?e.parentElement:e;if(!watch.has(w))watch.set(w,[]);watch.get(w).push(e)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>watch.get(e.target).forEach(t=>{
+    if(e.isIntersecting&&e.intersectionRatio>=.1){t.classList.remove('out');t.classList.add('in')}
+    else if(!e.isIntersecting&&t.classList.contains('in')){t.classList.add('out');t.classList.remove('in')}   // fully gone: ready to play again
+  })),{threshold:[0,.1]});
+  watch.forEach((_,w)=>io.observe(w));
+})();
+/* collage (wide screens): the photo of the girl always tucks just under the card's last line, however tall the text gets */
+(function(){const play=document.querySelector('.lx-play'),card=play&&play.querySelector('.lx-card'),left=play&&play.querySelector('.lx-left');if(!card||!left)return;
+  const place=()=>{if(innerWidth<1280){left.style.top='';play.style.height='';return}
+    const c=parseFloat(getComputedStyle(play).getPropertyValue('--c'))||0,cb=card.offsetTop+card.offsetHeight;
+    left.style.top='';const def=left.offsetTop,top=Math.max(def,cb-28);left.style.top=top+'px';
+    play.style.height=Math.max(play.offsetHeight,top+left.offsetHeight)+'px'};
+  if('ResizeObserver' in window)new ResizeObserver(place).observe(card);addEventListener('resize',()=>{play.style.height='';place()});place();
+})();
+/* landing video: loads when it comes near, plays only while on screen */
+(function(){const v=document.querySelector('.lx-video');if(!v)return;
+  // phones (and Instagram / Facebook / LINE / Threads browsers, which refuse inline video) get the looping GIF
+  const ANIM='https://ik.imagekit.io/itssaturday/banner/20261113-christmas/web-banner-vid.gif';
+  const toAnim=()=>{if(v.dataset.anim)return;v.dataset.anim=1;const im=new Image();im.alt='';im.decoding='async';
+    im.onload=()=>{v.replaceWith(im)};im.src=ANIM};   // until it arrives (or if it can't) the still stays
+  if(matchMedia('(max-width:1279px)').matches||/Instagram|FBAN|FBAV|FB_IAB|Line\/|Threads|Barcelona/i.test(navigator.userAgent)){
+    // fetch it once the page has settled, or as soon as it comes near — whichever is first
+    let go=()=>{go=()=>{};toAnim()};
+    if(document.readyState==='complete')setTimeout(()=>go(),800);else addEventListener('load',()=>setTimeout(()=>go(),800));
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)go()},{rootMargin:'400px'}).observe(v);
+    return}
+  let loaded=false;
+  const on=()=>{if(!loaded){loaded=true;v.preload='auto';v.load()}const p=v.play();if(p&&p.catch)p.catch(toAnim);
+    setTimeout(()=>{if(v.paused||v.readyState<2)toAnim()},4000)};   // still not playing: use the picture
+  const warm=()=>{if(!loaded){loaded=true;v.preload='auto';v.load()}};
+  if(document.readyState==='complete')setTimeout(warm,600);else addEventListener('load',()=>setTimeout(warm,600));
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{es[es.length-1].isIntersecting?on():v.pause()},{rootMargin:'200px'}).observe(v);else on();
+})();
+
+
+</script>
+</body>
+</html>
