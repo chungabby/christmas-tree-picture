@@ -25,6 +25,22 @@
 .st-price em{font-style:normal;font-size:1.05em}
 .st-price em b{font:400 2.1em/1 "Faculty Glyphic",var(--optima),serif;letter-spacing:.04em;vertical-align:-.12em}
 .st-price s{text-decoration:none;opacity:.6;font-size:.9em;margin-left:.3em}
+/* ---------- Q&A above the two sets: same type as the landing (Faculty Glyphic mark, light Chinese title, body on dark) ---------- */
+.lx-faq{width:var(--lw,100%);max-width:100%;margin:0 auto calc(120*var(--k));padding:0 calc(64*var(--k));text-align:center}
+.lx-faq-mark{margin:0;font:400 calc(72*var(--k))/1 "Faculty Glyphic",var(--optima),serif;letter-spacing:.04em;color:var(--gold,#d2a272)}
+.lx-faq .lx-h2{margin-top:calc(26*var(--k))}
+.lx-faq-lead{margin:calc(44*var(--k)) 0 0;font-size:var(--t-lead);letter-spacing:.12em;line-height:1.6;color:var(--gold,#d2a272)}
+.lx-faq-rule{display:block;width:calc(56*var(--k));height:1px;margin:calc(44*var(--k)) auto;background:currentColor;color:#f6ede3;opacity:.35}
+.lx-faq .lx-body{max-width:34em;margin-left:auto;margin-right:auto}
+.lx-faq-end{margin:calc(56*var(--k)) 0 0;font:400 var(--t-lead)/1.7 "Noto Serif TC","Songti TC",serif;letter-spacing:.1em;color:#f6ede3;text-wrap:balance}
+@media (min-width:1280px){
+  .lx-faq{width:calc(820*var(--u));padding:0;margin-bottom:calc(140*var(--u))}
+  .lx-faq-mark{font-size:calc(60*var(--u))}
+  .lx-faq .lx-h2{margin-top:calc(22*var(--u))}
+  .lx-faq-lead{margin-top:calc(36*var(--u))}
+  .lx-faq-rule{width:calc(48*var(--u));margin:calc(40*var(--u)) auto}
+  .lx-faq-end{margin-top:calc(44*var(--u))}
+}
 /* ---------- product photos: one under another on phones, three a row on wide screens ---------- */
 .gl{display:flex;flex-direction:column;gap:calc(22*var(--k));padding:calc(90*var(--k)) 0 0}
 .gl-item{width:100%;aspect-ratio:4/5;background:#2a1213;overflow:hidden}
@@ -741,6 +757,16 @@ body{font-weight:400}
 <!--BODY-->
 <div id="landing">
 <section class="lx-sets" aria-label="老闆娘搭配款">
+  <div class="lx-faq">
+    <p class="lx-faq-mark" aria-hidden="true">Q.</p>
+    <h2 class="lx-h2"><span class="nw">聖誕樹需要點燃嗎？</span><br><span class="nw">香氣可以維持多久？</span></h2>
+    <p class="lx-faq-lead"><span class="nw">不需要點燃，</span><span class="nw">也不需要融蠟燈！</span></p>
+    <span class="lx-faq-rule" aria-hidden="true"></span>
+    <p class="lx-body">我們以硬蠟製作香氛聖誕樹，<span class="nw">讓香氣自然、緩慢地釋放。</span></p>
+    <p class="lx-body">不同於一般擴香瓶的擴香方式，<span class="nw">它更適合近距離</span><span class="nw">感受淡淡的香氣，</span><span class="nw">為生活中的小角落</span><span class="nw">增添香氣與色彩。</span></p>
+    <p class="lx-body">香氣會隨著時間自然轉淡，<span class="nw">實際持香時間</span><span class="nw">依香氣種類及擺放環境而異。</span></p>
+    <p class="lx-faq-end"><span class="nw">即使香氣淡去，</span><span class="nw">它依然是一件</span><span class="nw">專屬於你的手工藝術擺飾。</span></p>
+  </div>
   <div class="st-row">
     <figure class="st-card bottom">
       <img src="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/a01.jpg?tr=w-1080" srcset="https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/a01.jpg?tr=w-640 640w, https://ik.imagekit.io/itssaturday/product%20detail/2026-christmas/a01.jpg?tr=w-1080 1080w" sizes="(min-width:1280px) 600px, 100vw" alt="" loading="lazy" decoding="async" style="object-position:50% 55.6%">
